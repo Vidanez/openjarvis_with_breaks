@@ -2,7 +2,7 @@ name: Track Git Clones
 
 on:
   schedule:
-    - cron: '0 6 * * *'  # Daily at 06:00 UTC
+    - cron: '17 6 * * *'  # Daily at 06:17 UTC
   workflow_dispatch:
 
 permissions:
@@ -13,15 +13,18 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
+      # Use the repository GITHUB_TOKEN for checkout and the later push.
       - uses: actions/checkout@v7
-        with:
-          token: ${{ secrets.TRAFFIC_TOKEN }}
 
       - name: Fetch clone traffic
         env:
           GH_TOKEN: ${{ secrets.TRAFFIC_TOKEN }}
         run: |
-          gh api repos/${{ github.repository }}/traffic/clones > /tmp/traffic.json
+          if [ -z "$GH_TOKEN" ]; then
+            echo "::error::TRAFFIC_TOKEN is missing; configure it in repository Actions secrets."
+            exit 1
+          fi
+          gh api "repos/${GITHUB_REPOSITORY}/traffic/clones" > /tmp/traffic.json
 
       - name: Update accumulated data
         run: |
