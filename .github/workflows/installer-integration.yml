@@ -14,7 +14,7 @@ on:
       arm64_runner:
         description: 'Apple Silicon runner image'
         type: choice
-        default: macos-15
+        default: macos-26
         options:
           - macos-15
           - macos-26
@@ -96,7 +96,7 @@ jobs:
       matrix:
         # Keep Intel and Apple Silicon coverage; allow testing an alternate
         # ARM64 image manually when the default runner is unavailable.
-        os: [macos-15-intel, "${{ inputs.arm64_runner || 'macos-15' }}"]
+        os: [macos-15-intel, "${{ inputs.arm64_runner || 'macos-26' }}"]
 
     steps:
       - uses: actions/checkout@v7
