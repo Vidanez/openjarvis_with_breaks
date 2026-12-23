@@ -76,7 +76,7 @@ jobs:
       # exception, so we explicitly dispatch the downstream CD workflows here.
       # See: https://docs.github.com/en/actions/security-guides/automatic-token-authentication
       - name: Dispatch downstream workflows
-        if: steps.tag.outputs.created == 'true'
+        if: steps.tag.outputs.created == 'true' && vars.ENABLE_AUTO_PUBLISH == 'true'
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           TAG: ${{ steps.version.outputs.tag }}
