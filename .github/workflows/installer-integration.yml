@@ -89,6 +89,9 @@ jobs:
           '
 
   macos:
+    # Keep daily CI independent of capacity-limited macOS runners.
+    # macOS still runs on installer-related PRs and manual dispatch.
+    if: github.event_name != 'schedule'
     name: ${{ matrix.os }}
     runs-on: ${{ matrix.os }}
     strategy:
